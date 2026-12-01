@@ -8,11 +8,26 @@ export default function ArhivaPage() {
   return (
     <div className="x-wrap">
       <header className="r-head r-head-wide">
-        <p className="r-label">1998. — {EDITIONS[0].year}.</p>
+        <p className="r-label">1998. · {EDITIONS[0].year}.</p>
         <h2>Arhiva izdanja</h2>
         <p className="r-lead">Svako izdanje Maratona lađa: datum, pobjednik, vrijeme pobjede i broj posada.</p>
       </header>
-      <div className="r-scroll">
+      <ol className="r-cards" aria-label="Izdanja">
+        {EDITIONS.map((e) => (
+          <li key={e.n}>
+            <Link href={`/rezultati/poredak-po-godinama/${e.year}`}>
+              <b>{e.n}.</b>
+              <div>
+                <small>{e.year}. · {e.crews} posada</small>
+                <strong>{e.winners.map((w) => w.clubName).join(" i ") || "—"}</strong>
+                <span>{fmtTime(e.winners[0]?.time ?? null)}</span>
+              </div>
+              <i aria-hidden="true">→</i>
+            </Link>
+          </li>
+        ))}
+      </ol>
+      <div className="r-scroll r-desk">
         <table className="r-table r-archive">
           <thead>
             <tr>

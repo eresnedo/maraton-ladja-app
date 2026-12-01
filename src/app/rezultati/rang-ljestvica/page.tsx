@@ -18,10 +18,10 @@ export default function RangPage() {
             <tr>
               <th scope="col">#</th>
               <th scope="col">Posada</th>
-              <th scope="col" className="num">1. mjesto</th>
-              <th scope="col" className="num">2. mjesto</th>
-              <th scope="col" className="num">3. mjesto</th>
-              <th scope="col" className="num">Ukupno</th>
+              <th scope="col" className="num" title="1. mjesto"><span className="r-lg">1. mjesto</span><span className="r-sm">1.</span></th>
+              <th scope="col" className="num" title="2. mjesto"><span className="r-lg">2. mjesto</span><span className="r-sm">2.</span></th>
+              <th scope="col" className="num" title="3. mjesto"><span className="r-lg">3. mjesto</span><span className="r-sm">3.</span></th>
+              <th scope="col" className="num hide-s">Ukupno</th>
               <th scope="col" className="num hide-s">Nastupa</th>
               <th scope="col" className="hide-s">Pobjede</th>
             </tr>
@@ -34,7 +34,7 @@ export default function RangPage() {
                 <td className="num strong">{r.gold || "—"}</td>
                 <td className="num">{r.silver || "—"}</td>
                 <td className="num">{r.bronze || "—"}</td>
-                <td className="num">{r.gold + r.silver + r.bronze}</td>
+                <td className="num hide-s">{r.gold + r.silver + r.bronze}</td>
                 <td className="num hide-s">{r.starts}</td>
                 <td className="hide-s r-years-inline">{r.goldYears.sort((a, b) => a - b).join(", ")}</td>
               </tr>
