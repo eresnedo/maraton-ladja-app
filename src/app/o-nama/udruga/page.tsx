@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Udruga lađara Neretve | O nama", de
 export default function Udruga() {
   return (
     <Page title="Udruga lađara Neretve" lead="Organizator Maratona lađa." crumbs={[{ label: "O nama" }, { label: "Udruga lađara Neretve" }]} hero="o-nama">
-      <Split src={PHOTO.nosnja}>
+      <Split src={PHOTO.plavi}>
         <Head label="Od 1998." title="Tko smo" />
         <Prose>
           <p>

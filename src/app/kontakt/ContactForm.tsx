@@ -9,8 +9,8 @@ export default function ContactForm() {
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const subject = encodeURIComponent("Upit s web stranice — " + name);
-    const body = encodeURIComponent(message + "\n\n— " + name + " (" + email + ")");
+    const subject = encodeURIComponent("Upit s web stranice: " + name);
+    const body = encodeURIComponent(message + "\n\n" + name + " (" + email + ")");
     window.location.href = `mailto:udruga-ladjara@maraton-ladja.hr?subject=${subject}&body=${body}`;
   }
 
