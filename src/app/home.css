@@ -149,3 +149,41 @@
 .h-tile:hover .h-tile-img { transform: scale(1.05); }
 .h-tile small { position: absolute; top: 1.6rem; left: 1.8rem; }
 @media (min-width: 1100px) { .h-tile { min-height: 24rem; } }
+
+/* ============ MOBITEL (iPhone mini i slični) ============ */
+@media (max-width: 799px) {
+  /* novosti i povijest: vodoravno listanje umjesto dugog stupca */
+  .h-cards, .h-history {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 82%; grid-template-columns: none;
+    gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 -1.5rem; padding: 0 1.5rem .4rem; scroll-padding: 0 1.5rem;
+  }
+  .h-cards::-webkit-scrollbar, .h-history::-webkit-scrollbar { display: none; }
+  .h-cards > *, .h-history > li { scroll-snap-align: start; }
+  .h-card h3 { font-size: 1.3rem; }
+  .h-card p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .h-history h3 { font-size: 1.45rem; }
+
+  /* istraži: 2 × 2 pločice */
+  .h-explore { grid-template-columns: 1fr 1fr; }
+  .h-tile { min-height: 12.5rem; padding: 1rem 1rem 2.6rem; }
+  .h-tile small { top: 1rem; left: 1rem; }
+  .h-tile h3 { margin: 0; font-size: 1.25rem; }
+  .h-tile p { display: none; }
+  .h-tile i { left: 1rem; bottom: 1rem; }
+
+  /* kalendar: zbijeniji redovi */
+  .h-row { padding: 1.1rem 0; }
+  .h-row b { font-size: 1.35rem; }
+  .h-row.is-main b::after { display: block; width: max-content; margin: .45rem 0 0; }
+
+  /* partneri: tri u redu, manji logotipi */
+  .p-l ul, .p-m ul { grid-template-columns: repeat(3, 1fr); }
+  .p-l a, .p-m a { min-height: 4.6rem; padding: .7rem .5rem; }
+  .p-l img, .p-m img { max-height: 34px; max-width: 88%; }
+  .p-xl a { padding: 1.4rem 1rem; }
+  .p-xl img { max-height: 64px; }
+  .p-group { margin-top: 1.8rem; }
+
+  .h-band-q { font-size: 2.4rem; }
+}
