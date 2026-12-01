@@ -126,3 +126,26 @@
   .h-stats { margin-top: 3rem; }
   .h-stats dt { font-size: 2.6rem; }
 }
+
+/* ---------- FOTO TRAKA ---------- */
+.h-band { position: relative; height: 78vh; min-height: 460px; overflow: hidden; background: var(--navy2); color: #fff; display: flex; align-items: flex-end; }
+.h-band img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.h-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,26,58,.85) 0%, rgba(0,26,58,.2) 55%, rgba(0,26,58,0) 100%); }
+.h-band-inner { position: relative; z-index: 1; padding-bottom: 4rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+.h-band-q { font: 400 clamp(2.6rem, 7vw, 6.5rem)/1.02 var(--disp); text-transform: uppercase; letter-spacing: -.01em; }
+.h-band-c { font: 600 .78rem/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+@media (max-width: 860px) { .h-band { height: 64vh; min-height: 380px; } .h-band-inner { padding-bottom: 2.4rem; } }
+
+/* ---------- POVIJEST s fotografijama ---------- */
+.h-history-img { aspect-ratio: 4 / 3; overflow: hidden; background: #dfe3ea; margin-bottom: 1.3rem; }
+.h-history-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.h-history li:hover .h-history-img img { transform: scale(1.03); }
+.h-history li { border-top: 0; padding-top: 0; }
+
+/* ---------- ISTRAŽI s fotografijama ---------- */
+.h-tile { overflow: hidden; min-height: 18rem; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; }
+.h-tile-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s var(--ease); }
+.h-tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(0,26,58,.92) 0%, rgba(1,78,159,.55) 60%, rgba(1,78,159,.35) 100%); transition: opacity .3s; }
+.h-tile:hover .h-tile-img { transform: scale(1.05); }
+.h-tile small { position: absolute; top: 1.6rem; left: 1.8rem; }
+@media (min-width: 1100px) { .h-tile { min-height: 24rem; } }

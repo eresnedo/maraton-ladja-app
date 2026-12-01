@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import RouteStory from "@/components/RouteStory";
 import Partners from "@/components/Partners";
 import type { Article } from "@/data/articles";
+import { PHOTO } from "@/data/photos";
 
 const fmtNews = (iso: string) => new Date(iso + "T12:00:00").toLocaleDateString("hr-HR", { day: "numeric", month: "long", year: "numeric" });
 import "./home.css";
@@ -18,16 +19,16 @@ const CALENDAR = [
 ];
 
 const HISTORY = [
-  { year: "1998.", title: "Prva utrka", text: "13. rujna, po kiši: 18 lađa i više od 20 000 gledatelja na obalama Neretve." },
-  { year: "Danas", title: "Tradicija koja traje", text: "Ista lađa, isti ritam bubnja i ista ruta. Posade se smjenjuju, generacija za generacijom." },
-  { year: "2027.", title: "30. izdanje", text: "Jubilarni Maraton lađa: 33 identične lađe i više od 400 veslača na startu." },
+  { year: "1998.", title: "Prva utrka", text: "13. rujna, po kiši: 18 lađa i više od 20 000 gledatelja na obalama Neretve.", img: PHOTO.prva },
+  { year: "Danas", title: "Tradicija koja traje", text: "Ista lađa, isti ritam bubnja i ista ruta. Posade se smjenjuju, generacija za generacijom.", img: PHOTO.sprint },
+  { year: "2027.", title: "30. izdanje", text: "Jubilarni Maraton lađa: 33 identične lađe i više od 400 veslača na startu.", img: PHOTO.vatromet },
 ];
 
 const EXPLORE = [
-  { n: "01", title: "Rezultati", text: "Poredak svih posada, po godinama", href: "/rezultati/poredak-po-godinama" },
-  { n: "02", title: "Kuća slavnih", text: "Pobjednici, rekordi i legende", href: "/rezultati/kuca-slavnih" },
-  { n: "03", title: "Galerija", text: "Fotografije i snimke s rijeke", href: "/galerija" },
-  { n: "04", title: "Pravilnik i prijave", text: "Uvjeti natjecanja i prijava ekipe", href: "/utrke/pravilnik-i-prijave" },
+  { n: "01", title: "Rezultati", text: "Poredak svih posada, po godinama", href: "/rezultati/poredak-po-godinama", img: PHOTO.crveni },
+  { n: "02", title: "Kuća slavnih", text: "Pobjednici, rekordi i legende", href: "/rezultati/kuca-slavnih", img: PHOTO.slavlje },
+  { n: "03", title: "Galerija", text: "Fotografije i snimke s rijeke", href: "/galerija", img: PHOTO.zlatno },
+  { n: "04", title: "Pravilnik i prijave", text: "Uvjeti natjecanja i prijava ekipe", href: "/utrke/pravilnik-i-prijave", img: PHOTO.plavi },
 ];
 
 
@@ -86,6 +87,15 @@ export default function HomeClient({ news }: { news: Article[] }) {
       {/* RUTA */}
       <RouteStory />
 
+      {/* FOTO TRAKA */}
+      <section className="h-band" aria-label="Maraton lađa u slici">
+        <img src={PHOTO.baklje} alt="Lađe u dimu baklji na Maratonu lađa" loading="lazy" onError={hideBroken} />
+        <div className="x-wrap h-band-inner">
+          <p className="h-band-q">Deset vesala.<br />Jedan bubanj.<br />Jedna rijeka.</p>
+          <p className="h-band-c">28. Maraton lađa, 2025.</p>
+        </div>
+      </section>
+
       {/* POVIJEST */}
       <section className="h-sec h-sec-paper">
         <div className="x-wrap">
@@ -99,6 +109,7 @@ export default function HomeClient({ news }: { news: Article[] }) {
           <ol className="h-history">
             {HISTORY.map((x) => (
               <li key={x.year}>
+                <div className="h-history-img"><img src={x.img} alt="" loading="lazy" onError={hideBroken} /></div>
                 <span>{x.year}</span>
                 <h3>{x.title}</h3>
                 <p>{x.text}</p>
@@ -169,6 +180,7 @@ export default function HomeClient({ news }: { news: Article[] }) {
           <div className="h-explore">
             {EXPLORE.map((x) => (
               <Link key={x.n} href={x.href} className="h-tile">
+                <img className="h-tile-img" src={x.img} alt="" loading="lazy" onError={hideBroken} />
                 <small>{x.n}</small>
                 <h3>{x.title}</h3>
                 <p>{x.text}</p>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HERO } from "@/data/photos";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactForm from "./ContactForm";
@@ -19,7 +20,8 @@ export default function KontaktPage() {
   return (
     <>
       <Header />
-      <section className="x-phero">
+      <section className="x-phero has-img">
+        <img className="c-hero-img" src={HERO["kontakt"]} alt="" />
         <div className="x-wrap">
           <p className="x-crumb">
             <Link href="/">Naslovnica</Link> / Kontakt

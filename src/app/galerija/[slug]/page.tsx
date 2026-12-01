@@ -21,7 +21,7 @@ export default async function AlbumPage({ params }: { params: Promise<{ slug: st
   const a = await getAlbum((await params).slug);
   if (!a || a.photos.length === 0) notFound();
   return (
-    <Page title={a.title} lead={`${a.year} · ${a.photos.length} fotografija`} crumbs={[{ label: "Galerija", href: "/galerija" }, { label: a.title }]} hero="galerija">
+    <Page title={a.title} lead={`${a.year} · ${a.photos.length} fotografija`} crumbs={[{ label: "Galerija", href: "/galerija" }, { label: a.title }]} hero={a.cover || "galerija"}>
       <Section>
         <AlbumGrid photos={a.photos} title={a.title} />
       </Section>

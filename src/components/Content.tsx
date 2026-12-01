@@ -3,6 +3,7 @@ import path from "node:path";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { HERO } from "@/data/photos";
 import "./content.css";
 
 type Crumb = { label: string; href?: string };
@@ -10,11 +11,12 @@ type Crumb = { label: string; href?: string };
 // Hero fotka podstranice: ako postoji public/images/hero/<hero>.(webp|jpg), koristi se; inače čista navy.
 function heroImage(key?: string) {
   if (!key) return null;
+  if (/^https?:\/\//.test(key)) return key;
   for (const ext of ["webp", "jpg", "jpeg", "png"]) {
     const rel = `/images/hero/${key}.${ext}`;
     if (fs.existsSync(path.join(process.cwd(), "public", rel))) return rel;
   }
-  return null;
+  return HERO[key] ?? null;
 }
 
 export function Page({ title, lead, crumbs, hero, children }: { title: string; lead?: string; crumbs: Crumb[]; hero?: string; children: React.ReactNode }) {

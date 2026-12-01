@@ -26,7 +26,7 @@ export default async function Clanak({ params }: { params: Promise<{ slug: strin
   if (!a) notFound();
   const others = (await getNews(4)).filter((x) => x.slug !== a.slug).slice(0, 3);
   return (
-    <Page title={a.title} crumbs={[{ label: "Novosti", href: "/novosti" }, { label: fmt(a.date) }]}>
+    <Page title={a.title} hero={a.cover} crumbs={[{ label: "Novosti", href: "/novosti" }, { label: fmt(a.date) }]}>
       <Section narrow>
         <time className="a-date">{fmt(a.date)}</time>
         <figure className="a-cover">

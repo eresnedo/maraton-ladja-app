@@ -1,7 +1,4 @@
 /* ---------- Podstranice: zajednički blokovi ---------- */
-.x-phero.has-img { background: var(--navy2); }
-.c-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .35; }
-.x-phero .x-wrap { position: relative; z-index: 1; }
 
 .c-sec { padding: 5rem 0; background: #fff; }
 .c-alt { background: var(--paper); }
