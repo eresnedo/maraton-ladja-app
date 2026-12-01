@@ -95,3 +95,8 @@
   .c-split .x-wrap { gap: 1.6rem; }
   .c-rows b { font-size: 1.15rem; }
 }
+
+/* grb umjesto fotografije */
+.c-split-img.is-contain { display: flex; align-items: center; justify-content: center; background: var(--paper); aspect-ratio: 1; }
+.c-split-img.is-contain img { width: 62%; height: auto; object-fit: contain; }
+@media (max-width: 899px) { .c-split-img.is-contain { aspect-ratio: 16 / 10; } .c-split-img.is-contain img { width: auto; height: 72%; } }

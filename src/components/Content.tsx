@@ -139,12 +139,12 @@ export function Wide({ src, title, caption }: { src: string; title?: string; cap
 }
 
 /** Tekst i fotografija jedno pored drugog. */
-export function Split({ src, children, reverse, alt }: { src: string; children: React.ReactNode; reverse?: boolean; alt?: boolean }) {
+export function Split({ src, children, reverse, alt, contain }: { src: string; children: React.ReactNode; reverse?: boolean; alt?: boolean; contain?: boolean }) {
   return (
     <section className={"c-sec c-split" + (alt ? " c-alt" : "") + (reverse ? " is-rev" : "")}>
       <div className="x-wrap">
         <div className="c-split-txt">{children}</div>
-        <div className="c-split-img"><img src={src} alt="" loading="lazy" /></div>
+        <div className={"c-split-img" + (contain ? " is-contain" : "")}><img src={src} alt="" loading="lazy" /></div>
       </div>
     </section>
   );
