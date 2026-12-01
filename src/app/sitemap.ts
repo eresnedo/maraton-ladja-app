@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...STATIC.map((p) => ({ url: SITE_URL + p, changeFrequency: "monthly" as const, priority: p === "" ? 1 : 0.7 })),
     ...news.map((a) => ({ url: `${SITE_URL}/novosti/${a.slug}`, lastModified: a.date, priority: 0.6 })),
-    ...albums.filter((a) => a.count > 0).map((a) => ({ url: `${SITE_URL}/galerija/${a.slug}`, priority: 0.5 })),
+    ...albums.filter((a) => a.count !== 0).map((a) => ({ url: `${SITE_URL}/galerija/${a.slug}`, priority: 0.5 })),
     ...EDITIONS.map((e) => ({ url: `${SITE_URL}/rezultati/poredak-po-godinama/${e.year}`, priority: 0.5 })),
   ];
 }

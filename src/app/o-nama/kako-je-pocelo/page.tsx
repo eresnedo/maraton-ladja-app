@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Page, Section, Head, Prose, Quote, Cta } from "@/components/Content";
+import { Page, Section, Head, Prose, Quote, Cta, Split, Wide, Strip } from "@/components/Content";
+import { PHOTO } from "@/data/photos";
 
 export const metadata: Metadata = { title: "Kako je počelo | O nama", description: "Priča o nastanku Maratona lađa 1998. godine." };
 
 export default function KakoJePocelo() {
   return (
     <Page title="Kako je počelo" lead="Priča o nastanku Maratona lađa 1998." crumbs={[{ label: "O nama" }, { label: "Kako je počelo" }]} hero="kako-je-pocelo">
-      <Section>
-        <Head title="Vizija jednog čovjeka" />
+      <Split src={PHOTO.prva}>
+        <Head label="Miljenko Glasović" title="Vizija jednog čovjeka" />
         <Prose>
           <p>
             Ideja Maratona lađa nije nastala sama od sebe: proizvod je životnog djela Miljenka „Milojka” Glasovića, čovjeka čija je ljubav prema krajoliku Neretve, izgrađena kroz rad u
@@ -19,7 +20,8 @@ export default function KakoJePocelo() {
             skupina iskopala oštećene lađe iz mulja, popravila ih i pripremila za prvo izdanje.
           </p>
         </Prose>
-      </Section>
+      </Split>
+      <Wide src={PHOTO.m5} title="Lađe izvađene iz mulja" caption="5. Maraton lađa · 2002." />
       <Section alt>
         <Head label="13. rujna 1998." title="Dan kada je sve počelo" />
         <Quote>Kakvi smo mi to pomorci ako nam vrijeme smeta?</Quote>
@@ -30,8 +32,9 @@ export default function KakoJePocelo() {
           </p>
           <p>Danas je Maraton lađa prepoznata hrvatska kulturna institucija, a kroz njegovu povijest nastupilo je više od devedeset posada i 4.000 veslača.</p>
         </Prose>
+        <Strip srcs={[PHOTO.m10, PHOTO.m21, PHOTO.m27]} />
       </Section>
-      <Cta title="Želiš znati više?" text="Pročitaj i povijest lađarstva doline Neretve." href="/o-nama/povijest" label="Povijest lađarstva" />
+      <Cta img={PHOTO.arhiva} title="Želiš znati više?" text="Pročitaj i povijest lađarstva doline Neretve." href="/o-nama/povijest" label="Povijest lađarstva" />
     </Page>
   );
 }

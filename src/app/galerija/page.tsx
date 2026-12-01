@@ -10,7 +10,7 @@ export const revalidate = 60;
 
 export default async function Galerija() {
   const albums = await getAlbums();
-  const anyPhotos = albums.some((a) => a.count > 0);
+  const anyPhotos = albums.some((a) => a.count !== 0);
   return (
     <Page title="Galerija" lead="Fotografije i snimke s rijeke." crumbs={[{ label: "Galerija" }]} hero="galerija">
       <Section>
@@ -24,7 +24,7 @@ export default async function Galerija() {
                 <span>{a.year}{a.count > 0 ? ` · ${a.count} fotografija` : ""}</span>
               </>
             );
-            return <li key={a.slug}>{a.count > 0 ? <Link href={`/galerija/${a.slug}`} className="g-link">{inner}</Link> : inner}</li>;
+            return <li key={a.slug}>{a.count !== 0 ? <Link href={`/galerija/${a.slug}`} className="g-link">{inner}</Link> : inner}</li>;
           })}
         </ul>
         {!anyPhotos && <Note>Cijeli albumi s fotografijama dolaze uskoro. Do tada su fotografije dostupne na službenim društvenim mrežama.</Note>}

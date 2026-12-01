@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { Page, Section, Head, Facts, Prose, Cta } from "@/components/Content";
+import { Page, Section, Head, Facts, Prose, Cta, Split, Wide } from "@/components/Content";
+import { PHOTO } from "@/data/photos";
 
 export const metadata: Metadata = { title: "Udruga lađara Neretve | O nama", description: "Udruga lađara Neretve, organizator Maratona lađa." };
 
 export default function Udruga() {
   return (
     <Page title="Udruga lađara Neretve" lead="Organizator Maratona lađa." crumbs={[{ label: "O nama" }, { label: "Udruga lađara Neretve" }]} hero="o-nama">
-      <Section>
-        <Head title="Tko smo" />
+      <Split src={PHOTO.nosnja}>
+        <Head label="Od 1998." title="Tko smo" />
         <Prose>
           <p>
             Udruga lađara Neretve organizira Maraton lađa, utrku tradicionalnim neretvanskim lađama od Metkovića do Ploča, te prateće događaje: Maraton lađarica, brzinske utrke i
             sezonu lađarskih kupova. Udruga promiče tradicijsku kulturu i baštinu doline Neretve, uključujući ekološke inicijative poput programa „Maraton bez plastike”.
           </p>
         </Prose>
-      </Section>
+      </Split>
+      <Wide src={PHOTO.slavlje} title="Jedna rijeka, desetine posada" caption="Proglašenje pobjednika · 2025." />
       <Section alt>
         <Head title="Tijela udruge" />
         <Facts
@@ -37,7 +39,7 @@ export default function Udruga() {
           ]}
         />
       </Section>
-      <Cta title="Imaš pitanje za udrugu?" text="Javi nam se izravno." href="/kontakt" label="Kontakt" />
+      <Cta img={PHOTO.publika} title="Imaš pitanje za udrugu?" text="Javi nam se izravno." href="/kontakt" label="Kontakt" />
     </Page>
   );
 }

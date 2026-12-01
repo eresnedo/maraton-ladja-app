@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Page, Section, Head, Facts, Prose, Cta } from "@/components/Content";
+import { Page, Section, Head, Facts, Prose, Cta, Wide, Split, Strip } from "@/components/Content";
+import { PHOTO } from "@/data/photos";
 
 export const metadata: Metadata = { title: "Brzinske utrke | Utrke", description: "Kup Slobodne Dalmacije u Opuzenu, utrke za izbor startnih pozicija na Maratonu lađa." };
 
@@ -17,8 +18,9 @@ export default function BrzinskeUtrke() {
           ]}
         />
       </Section>
-      <Section alt>
-        <Head title="Zašto se voze" />
+      <Wide src={PHOTO.brzBaklje} title="Opuzen u bakljama" caption="Brzinske utrke · 2025." />
+      <Split src={PHOTO.brzOdozgo} alt>
+        <Head label="Kvalifikacije" title="Zašto se voze" />
         <Prose>
           <p>
             Brzinske utrke prethode glavnoj utrci i služe za raspodjelu startnih pozicija: bolji plasman na sprintu znači bolju poziciju na startu u Metkoviću.
@@ -28,8 +30,11 @@ export default function BrzinskeUtrke() {
             2026. godine najbrži je bio UL Crni put Metković s vremenom 1:23,926. Cijeli poredak pročitaj u <Link href="/novosti/ul-crni-put-najbrzi-na-brzinskim-utrkama-u-opuzenu">vijesti s utrke</Link>.
           </p>
         </Prose>
+      </Split>
+      <Section>
+        <Strip srcs={[PHOTO.brzPosada, PHOTO.brzCrveni, PHOTO.brzNoc]} />
       </Section>
-      <Cta title="Pravila kvalifikacija" text="Pravila brzinskih utrka dio su službenog pravilnika Maratona." href="/utrke/pravilnik-i-prijave" label="Pravilnik" />
+      <Cta img={PHOTO.brzNoc} title="Pravila kvalifikacija" text="Pravila brzinskih utrka dio su službenog pravilnika Maratona." href="/utrke/pravilnik-i-prijave" label="Pravilnik" />
     </Page>
   );
 }

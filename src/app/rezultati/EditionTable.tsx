@@ -37,6 +37,21 @@ export default function EditionTable({ edition }: { edition: Edition }) {
           </dl>
         </header>
 
+        {placed.some((r) => r.place && r.place <= 3) && (
+          <ol className="r-podium" aria-label="Postolje">
+            {placed
+              .filter((r) => r.place && r.place <= 3)
+              .slice(0, 4)
+              .map((r, i) => (
+                <li key={i} className={`p${r.place}`}>
+                  <b>{r.place}.</b>
+                  <span>{r.crew}</span>
+                  {r.time ? <em>{fmtTime(r.time)}</em> : null}
+                </li>
+              ))}
+          </ol>
+        )}
+
         <table className="r-table">
           <thead>
             <tr>

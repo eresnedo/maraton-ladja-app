@@ -27,3 +27,13 @@
 .g-lb .g-prev { left: .2rem; }
 .g-lb .g-next { right: .2rem; }
 .g-lb .g-n { position: absolute; top: 1.3rem; left: 1.2rem; color: rgba(255,255,255,.55); font-size: .8rem; letter-spacing: .1em; }
+
+/* istaknuti prvi album, veće naslovnice */
+@media (min-width: 900px) {
+  .g-grid { grid-template-columns: repeat(3, 1fr); gap: 2.4rem 1.6rem; }
+  .g-grid li:first-child { grid-column: 1 / -1; }
+  .g-grid li:first-child .g-img { aspect-ratio: 21 / 9; }
+  .g-grid li:first-child b { font-size: 2.2rem; }
+}
+.g-img { transition: filter .3s; }
+.g-link:hover .g-img { filter: brightness(1.06); }

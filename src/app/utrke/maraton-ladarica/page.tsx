@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Page, Section, Head, Facts, Prose, Quote, Cta } from "@/components/Content";
+import { Page, Section, Head, Facts, Prose, Quote, Cta, Wide, Split, Strip } from "@/components/Content";
+import { PHOTO } from "@/data/photos";
 
 export const metadata: Metadata = { title: "Maraton lađarica | Utrke", description: "Utrka ženskih lađarskih posada, Metković – Opuzen." };
 
@@ -17,8 +18,9 @@ export default function MaratonLadarica() {
           ]}
         />
       </Section>
-      <Section alt>
-        <Head title="O utrci" />
+      <Wide src={PHOTO.ladarice1} title="Ženska snaga na Neretvi" caption="12. Maraton lađarica · 2025." />
+      <Split src={PHOTO.ladarice2} alt>
+        <Head label="Od 2014." title="O utrci" />
         <Prose>
           <p>
             Maraton lađarica dio je istog kolovoškog programa kao i glavni Maraton lađa. Utrka okuplja ženske posade iz cijele Hrvatske i regije; 2026. godine prijavljeno je 17 ekipa,
@@ -26,8 +28,11 @@ export default function MaratonLadarica() {
           </p>
         </Prose>
         <Quote>Ista rijeka, isti ritam bubnja.</Quote>
+      </Split>
+      <Section>
+        <Strip srcs={[PHOTO.ladarice3, PHOTO.ladariceSlavlje, PHOTO.ladarice]} />
       </Section>
-      <Cta title="Želiš prijaviti posadu?" text="Javi se udruzi za uvjete i rokove prijave." href="/kontakt" label="Kontakt" />
+      <Cta img={PHOTO.ladariceSlavlje} title="Želiš prijaviti posadu?" text="Javi se udruzi za uvjete i rokove prijave." href="/kontakt" label="Kontakt" />
     </Page>
   );
 }

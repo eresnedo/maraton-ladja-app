@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EDITIONS, fmtTime, medalTable, records } from "@/lib/results";
+import { PHOTO } from "@/data/photos";
 
 export const metadata: Metadata = { title: "Kuća slavnih | Maraton lađa" };
 
@@ -13,6 +14,10 @@ export default function KucaSlavnihPage() {
         <p className="r-label">Kuća slavnih</p>
         <h2>Pobjednici i rekordi</h2>
       </header>
+      <figure className="r-banner">
+        <img src={PHOTO.slavlje} alt="Proglašenje pobjednika Maratona lađa" loading="lazy" />
+        <figcaption>Pobjednici 28. Maratona lađa, 2025.</figcaption>
+      </figure>
 
       <dl className="r-records">
         {rec.fastest && (

@@ -7,7 +7,7 @@ import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "Kontakt | Maraton lađa",
-  description: "Udruga lađara Neretve — kontakt, adresa i upiti za Maraton lađa.",
+  description: "Udruga lađara Neretve: kontakt, adresa i upiti za Maraton lađa.",
 };
 
 const OFFICIALS = [
@@ -27,7 +27,7 @@ export default function KontaktPage() {
             <Link href="/">Naslovnica</Link> / Kontakt
           </p>
           <h1 className="x-display">Kontakt</h1>
-          <p>Pitanja o prijavama, gostovanju na rijeci ili suradnji — udruga odgovara na svaki upit.</p>
+          <p>Pitanja o prijavama, gostovanju na rijeci ili suradnji? Udruga odgovara na svaki upit.</p>
         </div>
       </section>
 
@@ -47,7 +47,7 @@ export default function KontaktPage() {
               <div key={o.name} className="py-8 pr-7 border-b md:border-r last:border-r-0 border-ink/10">
                 <b className="block text-[.78rem] tracking-[.16em] uppercase text-red font-800 mb-4">{o.role}</b>
                 <div className="font-700 text-xl uppercase tracking-tight mb-2">{o.name}</div>
-                <a href={`tel:${o.phone}`} className="text-ink/90 text-sm" style={{ fontFamily: "var(--serif)", fontStyle: "italic", fontWeight: 600 }}>
+                <a href={`tel:${o.phone}`} className="text-ink/80 text-sm font-600 hover:text-red">
                   {o.display}
                 </a>
               </div>
@@ -77,7 +77,7 @@ export default function KontaktPage() {
             </h2>
             <ContactForm />
           </div>
-          <div className="rounded-2xl overflow-hidden shadow-2xl">
+          <div className="overflow-hidden shadow-2xl">
             <iframe
               src="https://maps.google.com/maps?q=Ivana%20Gundulića%204%2C%2020350%20Metković&z=15&output=embed"
               loading="lazy"

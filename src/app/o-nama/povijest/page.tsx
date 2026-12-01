@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Page, Section, Head, Prose, Quote, Cta } from "@/components/Content";
+import { Page, Section, Head, Prose, Quote, Cta, Split, Wide } from "@/components/Content";
+import { PHOTO } from "@/data/photos";
 
 export const metadata: Metadata = { title: "Povijest lađarstva | O nama", description: "Lađe i lađari doline Neretve kroz stoljeća." };
 
 export default function Povijest() {
   return (
     <Page title="Povijest lađarstva" lead="Lađe i lađari doline Neretve kroz stoljeća." crumbs={[{ label: "O nama" }, { label: "Povijest lađarstva" }]} hero="povijest">
-      <Section>
-        <Head title="Stoljeća uz rijeku" />
+      <Split src={PHOTO.arhiva}>
+        <Head label="Lađa i trupa" title="Stoljeća uz rijeku" />
         <Prose>
           <p>
             Lađa (teretni čamac) i trupa (manje plovilo) stoljećima su bile nezaobilazne u životu stanovnika Neretve: služile su za prijevoz tereta i ljudi te bile ključni put
@@ -15,7 +16,8 @@ export default function Povijest() {
           </p>
         </Prose>
         <Quote>U lađi se rađalo i umiralo.</Quote>
-      </Section>
+      </Split>
+      <Wide src={PHOTO.nosnja2} title="Baština koja živi" caption="Večer tradicije · 2025." />
       <Section alt>
         <Head title="Kroz povijesne izvore" />
         <Prose>
@@ -41,7 +43,7 @@ export default function Povijest() {
           </p>
         </Prose>
       </Section>
-      <Cta title="Otkrij kako je sve počelo" text="Priča o prvom Maratonu lađa 1998. godine." href="/o-nama/kako-je-pocelo" label="Kako je počelo" />
+      <Cta img={PHOTO.prva} title="Otkrij kako je sve počelo" text="Priča o prvom Maratonu lađa 1998. godine." href="/o-nama/kako-je-pocelo" label="Kako je počelo" />
     </Page>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Page, Section, Head, Facts, Prose, Quote, Cta } from "@/components/Content";
+import { Page, Section, Head, Facts, Prose, Quote, Cta, Wide, Split, Strip } from "@/components/Content";
+import { PHOTO } from "@/data/photos";
 
 export const metadata: Metadata = { title: "Maraton lađa | Utrke", description: "22,5 kilometara tradicionalnim neretvanskim lađama, od Metkovića do Ploča." };
 
@@ -19,8 +20,9 @@ export default function MaratonLadja() {
           ]}
         />
       </Section>
-      <Section alt>
-        <Head title="Tijek utrke" />
+      <Wide src={PHOTO.baklje} title="Rijeka postane stadion" caption="28. Maraton lađa · Opuzen, 2025." />
+      <Split src={PHOTO.crveni}>
+        <Head label="Od Metkovića do Ploča" title="Tijek utrke" />
         <Prose>
           <p>
             Utrka kreće iz Metkovića i vodi nizvodno prema Opuzenu, jedinom mjestu gdje je dopuštena zamjena do šest veslača, pa dalje kroz Komin i Banju do cilja u Pločama.
@@ -28,14 +30,18 @@ export default function MaratonLadja() {
           </p>
         </Prose>
         <Quote>Deset vesala, jedan ritam bubnja i rijeka koja na jedan dan postane stadion.</Quote>
+      </Split>
+      <Section alt>
+        <Head label="Prije starta" title="Sezona prije Maratona" />
         <Prose>
           <p>
             Prije glavne utrke održavaju se <b>brzinske utrke</b> u Opuzenu (Kup Slobodne Dalmacije) koje određuju startne pozicije, te niz <b>lađarskih kupova</b> diljem Hrvatske tijekom sezone.
             Na 29. Maratonu lađa 2026. godine prvo mjesto podijelile su posade UL Crni put i UL Gusar Komin.
           </p>
         </Prose>
+        <Strip srcs={[PHOTO.plavi, PHOTO.zastave, PHOTO.zlatno]} />
       </Section>
-      <Cta title="Svi rezultati od 1998." text="Službeni poredak svakog izdanja Maratona lađa." href="/rezultati/poredak-po-godinama" label="Rezultati" />
+      <Cta img={PHOTO.slavlje} title="Svi rezultati od 1998." text="Službeni poredak svakog izdanja Maratona lađa." href="/rezultati/poredak-po-godinama" label="Rezultati" />
     </Page>
   );
 }

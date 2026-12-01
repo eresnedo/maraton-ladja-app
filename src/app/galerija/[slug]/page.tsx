@@ -8,7 +8,7 @@ import "../galerija.css";
 export const revalidate = 60;
 
 export async function generateStaticParams() {
-  return (await getAlbums()).filter((a) => a.count > 0).map((a) => ({ slug: a.slug }));
+  return [];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

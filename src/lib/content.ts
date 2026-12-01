@@ -2,6 +2,7 @@
 // stranica radi s ugrađenim sadržajem (src/data/articles.ts).
 import { supabase } from "@/lib/supabase";
 import { ARTICLES, type Article, type Block } from "@/data/articles";
+import { oldAlbums, oldAlbumPhotos } from "@/lib/oldsite";
 
 export type { Article, Block };
 
@@ -63,27 +64,36 @@ export async function getNewsItem(slug: string): Promise<Article | undefined> {
 export type Photo = { url: string; width: number | null; height: number | null; caption: string | null };
 export type Album = { slug: string; title: string; year: string; cover: string; count: number };
 
-const FALLBACK_ALBUMS: Album[] = [
-  { slug: "29-maraton-ladja", title: "29. Maraton lađa", year: "2026.", cover: "https://maraton-ladja.hr/images/770067796_18110548478287565_831642774667007538_n-1-scaled.jpg", count: 0 },
-  { slug: "13-maraton-ladarica", title: "13. Maraton lađarica", year: "2026.", cover: "https://maraton-ladja.hr/images/13-Maraton-ladarica-pobjednice-UL-Sisak.jpg", count: 0 },
-  { slug: "vecer-tradicije-2025", title: "Večer tradicije", year: "2025.", cover: "https://maraton-ladja.hr/images/2025/08/19/vecer_tradicije_2025_0032.jpg", count: 0 },
-  { slug: "28-maraton-ladja", title: "28. Maraton lađa", year: "2025.", cover: "https://maraton-ladja.hr/images/2025/08/10/28_maraton_0031.jpg", count: 0 },
-  { slug: "brzinske-utrke-2025", title: "Brzinske utrke", year: "2025.", cover: "https://maraton-ladja.hr/images/brzinske_utrke_2025_-_0673_copy_Large.jpeg", count: 0 },
-  { slug: "27-maraton-ladja", title: "27. Maraton lađa", year: "2024.", cover: "https://maraton-ladja.hr/images/2024/08/14/27_maraton_ladja_2024_0026.jpg", count: 0 },
-  { slug: "navalis-prag-2022", title: "Svetojanske svečanosti NAVALIS", year: "Prag, 2022.", cover: "https://maraton-ladja.hr/images/ladjari_web.jpg", count: 0 },
-  { slug: "arhivske-fotografije", title: "Arhivske fotografije", year: "1998. – danas", cover: "https://maraton-ladja.hr/images/2022/udruga_ladjara_neretve_o_nama.jpg", count: 0 },
-];
+// Rezerva: albumi sa starog weba (fotografije se učitavaju izravno s maraton-ladja.hr).
+async function fallbackAlbums(): Promise<Album[]> {
+  try {
+    const list = await oldAlbums();
+    // broj fotografija nije poznat bez otvaranja svakog albuma; -1 znači "ima fotografije"
+    if (list.length) return list.map((a) => ({ slug: a.slug, title: a.title, year: a.year, cover: a.cover, count: -1 }));
+  } catch {
+    /* stari web nedostupan */
+  }
+  const O = "https://maraton-ladja.hr/images";
+  return [
+    { slug: "28-maraton-lada", title: "28. Maraton lađa", year: "2025.", cover: `${O}/2025/08/10/28_maraton_0031.jpg`, count: 0 },
+    { slug: "12-maraton-ladarica", title: "12. Maraton lađarica", year: "2025.", cover: `${O}/2025/08/19/maraton_ladjarica_2025_0017.jpg`, count: 0 },
+    { slug: "brzinske-utrke-2025", title: "Brzinske utrke", year: "2025.", cover: `${O}/2025/08/19/brzinske_utrke_2025_0034.jpg`, count: 0 },
+    { slug: "vecer-tradicije-2025", title: "Večer tradicije", year: "2025.", cover: `${O}/2025/08/19/vecer_tradicije_2025_0032.jpg`, count: 0 },
+    { slug: "27-maraton-lada", title: "27. Maraton lađa", year: "2024.", cover: `${O}/2024/08/14/27_maraton_ladja_2024_0026.jpg`, count: 0 },
+    { slug: "arhivske-slike", title: "Arhivske slike", year: "Arhiva", cover: `${O}/2022/02/14/arhivske_slike.jpg`, count: 0 },
+  ];
+}
 
 type AlbumRow = { id: string; slug: string; title: string; year_label: string | null; cover_url: string | null; gallery_photos?: { count: number }[] };
 
 export async function getAlbums(): Promise<Album[]> {
-  if (!supabase) return FALLBACK_ALBUMS;
+  if (!supabase) return fallbackAlbums();
   const { data, error } = await supabase
     .from("gallery_albums")
     .select("id, slug, title, year_label, cover_url, gallery_photos(count)")
     .eq("published", true)
     .order("sort", { ascending: true });
-  if (error || !data || data.length === 0) return FALLBACK_ALBUMS;
+  if (error || !data || data.length === 0) return fallbackAlbums();
   return (data as AlbumRow[]).map((a) => ({
     slug: a.slug,
     title: a.title,
@@ -93,15 +103,26 @@ export async function getAlbums(): Promise<Album[]> {
   }));
 }
 
+async function fallbackAlbum(slug: string): Promise<(Album & { photos: Photo[] }) | undefined> {
+  try {
+    const a = (await oldAlbums()).find((x) => x.slug === slug);
+    if (!a) return undefined;
+    const photos = (await oldAlbumPhotos(slug)).map((url) => ({ url, width: null, height: null, caption: null }));
+    return { slug, title: a.title, year: a.year, cover: a.cover, count: photos.length, photos };
+  } catch {
+    return undefined;
+  }
+}
+
 export async function getAlbum(slug: string): Promise<(Album & { photos: Photo[] }) | undefined> {
-  if (!supabase) return undefined;
+  if (!supabase) return fallbackAlbum(slug);
   const { data } = await supabase
     .from("gallery_albums")
     .select("id, slug, title, year_label, cover_url, gallery_photos(url, width, height, caption, sort)")
     .eq("slug", slug)
     .eq("published", true)
     .maybeSingle();
-  if (!data) return undefined;
+  if (!data) return fallbackAlbum(slug);
   const photos = ((data.gallery_photos || []) as (Photo & { sort: number })[]).sort((a, b) => a.sort - b.sort);
   return { slug: data.slug, title: data.title, year: data.year_label || "", cover: data.cover_url || photos[0]?.url || "", count: photos.length, photos };
 }

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Page, Section, Head, Facts, Prose, Cta } from "@/components/Content";
+import { Page, Section, Head, Facts, Prose, Cta, Split } from "@/components/Content";
+import { PHOTO } from "@/data/photos";
 
 export const metadata: Metadata = { title: "Pravilnik i prijave | Utrke", description: "Službeni pravilnik Maratona lađa i prijava posade." };
 
 export default function Pravilnik() {
   return (
     <Page title="Pravilnik i prijave" lead="Uvjeti natjecanja i prijava ekipe." crumbs={[{ label: "Utrke" }, { label: "Pravilnik i prijave" }]} hero="pravilnik-i-prijave">
-      <Section>
+      <Split src={PHOTO.zastave}>
         <Head label="Službeni pravilnik" title="Pravilnik 29. Maratona lađa" sub="Objavljen 31. srpnja 2026." />
         <Prose>
           <p>
@@ -17,7 +18,7 @@ export default function Pravilnik() {
         <a className="c-file" href="/dokumenti/pravilnik-29-maratona-ladja-2026.pdf" target="_blank" rel="noopener">
           Preuzmi pravilnik 29. Maratona lađa <small>PDF · 328 KB</small>
         </a>
-      </Section>
+      </Split>
       <Section alt>
         <Head title="Prijava posade" />
         <Facts
@@ -28,7 +29,7 @@ export default function Pravilnik() {
           ]}
         />
       </Section>
-      <Cta title="Spreman za prijavu?" text="Pošalji upit i udruga će ti poslati sve potrebne obrasce." href="/kontakt" label="Kontakt" />
+      <Cta img={PHOTO.start} title="Spreman za prijavu?" text="Pošalji upit i udruga će ti poslati sve potrebne obrasce." href="/kontakt" label="Kontakt" />
     </Page>
   );
 }

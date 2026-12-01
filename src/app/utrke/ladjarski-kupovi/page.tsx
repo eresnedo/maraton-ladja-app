@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Page, Section, Head, Rows, Prose, Note, Cta } from "@/components/Content";
+import { Page, Section, Head, Rows, Prose, Note, Cta, Split } from "@/components/Content";
+import { PHOTO } from "@/data/photos";
 
 export const metadata: Metadata = { title: "Lađarski kupovi | Utrke", description: "Sezona lađarskih kupova diljem Hrvatske, priprema za Maraton lađa." };
 
@@ -23,15 +24,16 @@ export default function LadjarskiKupovi() {
         <Rows items={KUPOVI} />
         <Note>Kalendar za 2027. objavit ćemo čim udruga potvrdi termine.</Note>
       </Section>
-      <Section alt>
+      <Split src={PHOTO.opuzen} alt reverse>
+        <Head label="Priprema za kolovoz" title="Sezona na vodi" />
         <Prose>
           <p>
             Lađarski kupovi održavaju se diljem Hrvatske tijekom proljeća i ljeta i okupljaju posade iz mjesta uz Neretvu i šire. Služe kao priprema i provjera forme uoči glavnog događaja,
             Maratona lađa u kolovozu.
           </p>
         </Prose>
-      </Section>
-      <Cta title="Organiziraš kup u svom mjestu?" text="Javi se udruzi da ga uvrstimo u kalendar." href="/kontakt" label="Kontakt" />
+      </Split>
+      <Cta img={PHOTO.publika} title="Organiziraš kup u svom mjestu?" text="Javi se udruzi da ga uvrstimo u kalendar." href="/kontakt" label="Kontakt" />
     </Page>
   );
 }

@@ -3,7 +3,7 @@ import path from "node:path";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { HERO } from "@/data/photos";
+import { HERO, PHOTO } from "@/data/photos";
 import "./content.css";
 
 type Crumb = { label: string; href?: string };
@@ -103,10 +103,11 @@ export function Note({ children }: { children: React.ReactNode }) {
   return <p className="c-note">{children}</p>;
 }
 
-export function Cta({ title, text, href, label }: { title: string; text: string; href: string; label: string }) {
+export function Cta({ title, text, href, label, img = PHOTO.zlatno }: { title: string; text: string; href: string; label: string; img?: string }) {
   const ext = href.startsWith("http");
   return (
     <section className="c-cta">
+      <img className="c-cta-img" src={img} alt="" loading="lazy" />
       <div className="x-wrap">
         <div>
           <h2>{title}</h2>
@@ -119,5 +120,43 @@ export function Cta({ title, text, href, label }: { title: string; text: string;
         )}
       </div>
     </section>
+  );
+}
+
+/** Fotografija preko cijele širine, s opcionalnim natpisom. */
+export function Wide({ src, title, caption }: { src: string; title?: string; caption?: string }) {
+  return (
+    <figure className="c-wide">
+      <img src={src} alt={caption || title || ""} loading="lazy" />
+      {(title || caption) && (
+        <figcaption className="x-wrap">
+          {title && <b>{title}</b>}
+          {caption && <span>{caption}</span>}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+/** Tekst i fotografija jedno pored drugog. */
+export function Split({ src, children, reverse, alt }: { src: string; children: React.ReactNode; reverse?: boolean; alt?: boolean }) {
+  return (
+    <section className={"c-sec c-split" + (alt ? " c-alt" : "") + (reverse ? " is-rev" : "")}>
+      <div className="x-wrap">
+        <div className="c-split-txt">{children}</div>
+        <div className="c-split-img"><img src={src} alt="" loading="lazy" /></div>
+      </div>
+    </section>
+  );
+}
+
+/** Niz od tri ili četiri fotografije. */
+export function Strip({ srcs }: { srcs: string[] }) {
+  return (
+    <div className="c-strip" style={{ ["--n" as string]: srcs.length }}>
+      {srcs.map((s) => (
+        <div key={s}><img src={s} alt="" loading="lazy" /></div>
+      ))}
+    </div>
   );
 }
