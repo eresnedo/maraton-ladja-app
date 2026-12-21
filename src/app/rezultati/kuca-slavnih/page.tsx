@@ -85,6 +85,14 @@ export default function KucaSlavnihPage() {
         ))}
       </ol>
 
+      <div className="r-shield">
+        <b>Štit kneza Domagoja</b>
+        <p>
+          Veliki prijelazni brončani štit, težak 37 kilograma, rad Nikole Vučkovića Nidže. Za tri uzastopne pobjede ostaje pobjedniku u trajnom vlasništvu: to su dosad uspjeli lađari
+          Rogotina i Gusari iz Komina.
+        </p>
+      </div>
+
       <h3 className="r-h3">Pobjedničke posade</h3>
       <ul className="r-champs">
         {champs.map((c) => (

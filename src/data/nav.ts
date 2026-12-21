@@ -32,6 +32,7 @@ export const MENU: NavItem[] = [
       { label: "Kako je počelo", href: "/o-nama/kako-je-pocelo" },
       { label: "Povijest lađarstva", href: "/o-nama/povijest" },
       { label: "Monografija", href: "/o-nama/monografija" },
+      { label: "Dokumenti", href: "/o-nama/dokumenti" },
     ],
   },
   { label: "Kontakt", href: "/kontakt" },

@@ -55,6 +55,7 @@ export const HERO: Record<string, string> = {
   povijest: PHOTO.arhiva,
   "o-nama": PHOTO.slavlje,
   monografija: PHOTO.medalja,
+  dokumenti: PHOTO.zastave,
   rezultati: PHOTO.sprint,
   novosti: PHOTO.publika,
   kontakt: PHOTO.zlatno,

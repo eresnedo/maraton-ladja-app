@@ -110,3 +110,22 @@
 .c-steps p { color: rgba(8,9,13,.7); line-height: 1.55; font-size: .97rem; }
 .c-steps-note { margin-top: 1.2rem; font-size: .88rem; color: rgba(8,9,13,.55); }
 @media (max-width: 639px) { .c-steps li { grid-template-columns: 2.2rem 1fr; gap: .7rem; padding: 1.1rem 1rem; } .c-steps b { font-size: 1.9rem; } .c-steps h3 { font-size: 1.15rem; } .c-steps p { font-size: .9rem; } }
+
+/* ljudi, dokumenti */
+.c-subhead { margin: 2.2rem 0 1rem; font: 700 .75rem/1 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.c-subhead:first-of-type { margin-top: 0; }
+.c-people { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid rgba(1,42,91,.12); border-left: 1px solid rgba(1,42,91,.12); }
+@media (min-width: 900px) { .c-people { grid-template-columns: repeat(4, 1fr); } }
+.c-people li { background: #fff; border-right: 1px solid rgba(1,42,91,.12); border-bottom: 1px solid rgba(1,42,91,.12); padding: 1.2rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; }
+.c-people b { font: 400 1.25rem/1.1 var(--disp); text-transform: uppercase; color: var(--navy); }
+.c-people span { font-size: .85rem; color: rgba(8,9,13,.6); }
+.c-docs { list-style: none; display: grid; gap: 1px; background: rgba(1,42,91,.12); border: 1px solid rgba(1,42,91,.12); }
+@media (min-width: 760px) { .c-docs { grid-template-columns: 1fr 1fr; } }
+.c-docs-sm { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 760px) { .c-docs-sm { grid-template-columns: repeat(4, 1fr); } }
+.c-docs a { display: flex; flex-direction: column; gap: .35rem; height: 100%; padding: 1.2rem 1.2rem; background: #fff; transition: background .2s; }
+.c-docs a:hover { background: var(--paper); }
+.c-docs b { font-weight: 700; color: var(--navy); line-height: 1.3; }
+.c-docs a:hover b { color: var(--red); }
+.c-docs span { font: 600 .72rem/1 var(--ui); letter-spacing: .08em; text-transform: uppercase; color: rgba(8,9,13,.5); }
+@media (max-width: 639px) { .c-people b { font-size: 1.05rem; } .c-docs a { padding: .95rem .9rem; } .c-docs-sm b { font-size: .9rem; } }

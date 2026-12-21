@@ -6,7 +6,9 @@ import { MENU, type NavItem } from "@/data/nav";
 
 const EN_MENU: NavItem[] = [
   { label: "The race", href: "/en#race" },
+  { label: "The shield", href: "/en#shield" },
   { label: "Where to watch", href: "/en#watch" },
+  { label: "About us", href: "/en#association" },
   { label: "Getting there", href: "/en#visit" },
   { label: "Results", href: "/rezultati/poredak-po-godinama" },
   { label: "Contact", href: "/en#contact" },

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import data from "@/data/ladarice.json";
+import { LADARICE_PDF } from "@/data/oldsite";
 
 export const metadata: Metadata = { title: "Rezultati Maratona lađarica | Maraton lađa" };
 
@@ -56,6 +57,14 @@ export default function LadariceRezultati() {
         Izvor: službeni rezultati {data.edition}. Maratona lađarica. Rezultati ranijih izdanja bit će dodani naknadno. Više o utrci na stranici{" "}
         <Link href="/utrke/maraton-ladarica" className="r-link">Maraton lađarica</Link>.
       </p>
+      <h3 className="r-h3 r-h3-gap">Ranija izdanja</h3>
+      <ul className="r-pdfs">
+        {LADARICE_PDF.map((d) => (
+          <li key={d.n}>
+            <a href={d.href} target="_blank" rel="noopener"><b>{d.n}. Maraton lađarica</b><span>{d.year}. · PDF</span></a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

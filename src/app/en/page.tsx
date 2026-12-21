@@ -100,6 +100,43 @@ export default function EnglishPage() {
         </div>
       </section>
 
+      <section className="h-sec" id="shield">
+        <div className="x-wrap h-intro">
+          <div>
+            <p className="h-label">The prize</p>
+            <h2 className="h-h2">The Shield of Duke Domagoj</h2>
+          </div>
+          <div className="h-body">
+            <p>
+              The winning crew lifts the great bronze shield of Duke Domagoj, a 37 kg work by sculptor Nikola Vučković Nidžo, together with gold medals, a smaller shield to keep and prize
+              money. Second and third place take silver and bronze.
+            </p>
+            <p className="en-p2">
+              Win three years in a row and the great shield is yours forever. Only two crews have done it so far: the rowers of Rogotin and Gusar from Komin.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="h-sec h-sec-paper" id="rules">
+        <div className="x-wrap h-intro">
+          <div>
+            <p className="h-label">The rules</p>
+            <h2 className="h-h2">Same boats, same river, no excuses</h2>
+          </div>
+          <div className="h-body">
+            <p>
+              Since the 10th race in 2007 every crew rows one of 33 identical wooden boats owned by the association, so the result comes down to the crew alone. Places are drawn from the
+              sprint races in Opuzen a few days before. The record is 41 crews, set in 2013.
+            </p>
+            <p className="en-p2">
+              Oars and the parić, the long steering oar, are traditional and wooden. Up to six fresh rowers may jump in at the changeover point in Opuzen, and never more than ten oars may be
+              in the water at once. Crews have come from Australia, from the Croatian minority in Molise, Italy, from Serbia and from Bosnia and Herzegovina.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="h-sec" id="watch">
         <div className="x-wrap">
           <div className="h-head">
@@ -133,6 +170,25 @@ export default function EnglishPage() {
             Metković, Opuzen and Ploče sit in the Neretva delta in southern Dalmatia, near the border with Bosnia and Herzegovina. Roads along the river get busy on race day, so arrive
             early and park away from the start.
           </p>
+        </div>
+      </section>
+
+      <section className="h-sec h-sec-paper" id="association">
+        <div className="x-wrap h-intro">
+          <div>
+            <p className="h-label">Since 2000</p>
+            <h2 className="h-h2">Udruga lađara Neretve</h2>
+          </div>
+          <div className="h-body">
+            <p>
+              The first two races, in 1998 and 1999, were the idea of Milojko Glasović from Opuzen. In April 2000 the rowing clubs of the valley founded the Neretva Rowers Association in
+              Ploče to keep the race and the lađa alive. It is a non-profit run entirely by volunteers.
+            </p>
+            <p className="en-p2">
+              Every crew that rows the marathon becomes a member. The race is co-organised with Dubrovnik-Neretva County and the towns of Metković, Opuzen and Ploče, under the patronage of
+              the President of Croatia, and broadcast live on Croatian national television since 2020.
+            </p>
+          </div>
         </div>
       </section>
 

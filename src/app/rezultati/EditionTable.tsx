@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EDITIONS, fmtDate, fmtTime, type Edition } from "@/lib/results";
 import ActiveYear from "./ActiveYear";
+import { resultsPdf } from "@/data/oldsite";
 
 const STATUS: Record<string, string> = { DSQ: "Diskvalificirani", DNF: "Nisu završili", OOC: "Van konkurencije" };
 
@@ -92,6 +93,9 @@ export default function EditionTable({ edition }: { edition: Edition }) {
           </>
         )}
 
+        {resultsPdf(edition.n) && (
+          <a className="r-pdf" href={resultsPdf(edition.n)!} target="_blank" rel="noopener">Službeni rezultati {edition.n}. Maratona lađa (PDF)</a>
+        )}
         {!anyTime && <p className="r-note">Za ovo izdanje službena vremena nisu sačuvana, objavljen je samo poredak.</p>}
         <p className="r-source">Izvor: službeni rezultati Udruge lađara Neretve. Nazivi posada navedeni su kako su objavljeni te godine.</p>
       </div>
