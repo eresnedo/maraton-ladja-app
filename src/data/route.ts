@@ -1,18 +1,18 @@
-export type Stop = { km: number; label: string; name: string; sub?: string; desc: string };
+export type Stop = { km: number; label: string; name: string; sub?: string; desc: string; watch?: string };
 
 // Službena ruta Maratona lađa (izvor: maraton-ladja.hr), km od starta.
 export const STOPS: Stop[] = [
-  { km: 0, label: "0,0", name: "Metković", sub: "Start", desc: "Početak epske borbe. Spektakularan start ispod mosta, stotine lađa kreću istovremeno uz gromoglasno navijanje i zvukove sirena." },
+  { km: 0, label: "0,0", name: "Metković", sub: "Start", desc: "Početak epske borbe. Spektakularan start ispod mosta, stotine lađa kreću istovremeno uz gromoglasno navijanje i zvukove sirena.", watch: "Riva i Lučki most: start i ukrcaj posada" },
   { km: 4.5, label: "4,5", name: "Kula Norinska", desc: "Prolazak uz staru kulu gdje se rječica Norin ulijeva u Neretvu. Rijeka je ovdje uža i česta su prva velika pretjecanja." },
   { km: 6.0, label: "6,0", name: "Krvavac", desc: "Živopisno mjesto s puno navijača na obali. Lađari ovdje osjećaju prvi pravi umor, ali ih publika nosi naprijed." },
-  { km: 9.5, label: "9,5", name: "Opuzen", desc: "Središte doline i jedino mjesto gdje je dozvoljena zamjena veslača. Taktika brze zamjene često odlučuje pobjednika." },
-  { km: 13.0, label: "13,0", name: "Komin", desc: "Mjesto s tradicijom najžešćeg navijanja. Bakljade i vatrena podrška s obale daju posadama novi elan." },
+  { km: 9.5, label: "9,5", name: "Opuzen", desc: "Središte doline i jedino mjesto gdje je dozvoljena zamjena veslača. Taktika brze zamjene često odlučuje pobjednika.", watch: "Obala kod mjesta izmjene veslača" },
+  { km: 13.0, label: "13,0", name: "Komin", desc: "Mjesto s tradicijom najžešćeg navijanja. Bakljade i vatrena podrška s obale daju posadama novi elan.", watch: "Obala u Kominu: bakljade i navijanje" },
   { km: 16.5, label: "16,5", name: "Banja", desc: "Ovdje lađe napuštaju Neretvu i ulaze u uske kanale. Vjetar i valovi stavljaju izdržljivost na najveći test." },
   { km: 18.0, label: "18,0", name: "Šarić Struga", desc: "Zadnji trzaji snage. Publika neumorno bodri veslače koji sada daju posljednje atome snage." },
   { km: 19.5, label: "19,5", name: "Rogotin", desc: "Specifičan pejzaž i teža voda traže potpunu promjenu ritma zaveslaja." },
   { km: 20.5, label: "20,5", name: "Čeveljuša", desc: "Prolazak kroz kanal i priprema za zadnju dionicu. Već se osjeća miris mora." },
   { km: 21.5, label: "21,5", name: "Stablina", desc: "Zadnje naselje pred ciljem. Bodrenje s obale postaje sve glasnije pred finalni sprint." },
-  { km: 22.58, label: "22,58", name: "Ploče", sub: "Cilj", desc: "Veličanstveni cilj. Ovdje se okrunjuju pobjednici, na točno 22.580 metara od starta." },
+  { km: 22.58, label: "22,58", name: "Ploče", sub: "Cilj", desc: "Veličanstveni cilj. Ovdje se okrunjuju pobjednici, na točno 22.580 metara od starta.", watch: "Cilj u Pločama: završni sprint i proglašenje" },
 ];
 
 export const ROUTE_KM = 22.58;

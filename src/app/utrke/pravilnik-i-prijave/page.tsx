@@ -4,6 +4,17 @@ import { PHOTO } from "@/data/photos";
 
 export const metadata: Metadata = { title: "Pravilnik i prijave | Utrke", description: "Službeni pravilnik Maratona lađa i prijava posade." };
 
+const FIRST = [
+  { t: "Društvo od barem 12 ljudi", d: "U lađi je dvanaest: deset veslača, parićar (kormilar) i bubnjar. Prijaviti možete do 25 natjecatelja, pa neka vas bude i više, da imate za izmjenu." },
+  { t: "Tko smije veslati", d: "Muškarci od navršenih 15 godina. Maloljetni veslač nosi pismenu suglasnost roditelja na Obrascu V. Ako ste rođeni u dolini Neretve, nije važno kojim se sportom bavite." },
+  { t: "Lađu ne morate imati", d: "Za Maraton udruga osigurava natjecateljske lađe. Za treninge lađu možete posuditi od udruge, uz zahtjev za posudbu." },
+  { t: "Prijava do 31. srpnja", d: "Ispunite obrazac za prijavu i popis posade. Kotizacija je 150 eura po ekipi, a sve obrasce poslat ćemo vam čim se javite." },
+  { t: "Trenirajte na vodi", d: "Deset vesala mora ići kao jedno. Nekoliko tjedana zajedničkih treninga s bubnjarom napravi veću razliku od bilo koje teretane." },
+  { t: "Brzinske utrke, srijeda prije Maratona", d: "Kratka utrka u Opuzenu određuje vašu startnu poziciju. Prva 33 mjesta voze u konkurenciji za odličja." },
+  { t: "Izmjena u Opuzenu", d: "U Opuzenu, na 9,5 km, smijete zamijeniti do šest ljudi. Dobra izmjena zna dobiti više mjesta nego zadnji sprint." },
+  { t: "Ponesite domaće", d: "Tradicionalna vesla, drveni parić, bubanj, zastavu ekipe i dovoljno vode. I navijače, jer Neretva tog dana nosi one koje obala gura." },
+];
+
 export default function Pravilnik() {
   return (
     <Page title="Pravilnik i prijave" lead="Uvjeti natjecanja i prijava ekipe." crumbs={[{ label: "Utrke" }, { label: "Pravilnik i prijave" }]} hero="pravilnik-i-prijave">
@@ -20,6 +31,27 @@ export default function Pravilnik() {
         </a>
       </Split>
       <Section alt>
+        <Head label="Prvi put na Maratonu?" title="Što vam treba za prvu prijavu" />
+        <Prose>
+          <p>
+            Ne treba biti olimpijac da biste veslali Neretvom. Treba vam dobro društvo, malo upornosti i volja da jedan kolovoški dan provedete na rijeci s tisućama ljudi na obali.
+            Evo što trebate znati prije prve prijave, a za sve ostalo smo tu.
+          </p>
+        </Prose>
+        <ol className="c-steps">
+          {FIRST.map((x, i) => (
+            <li key={x.t}>
+              <b>{i + 1}</b>
+              <div>
+                <h3>{x.t}</h3>
+                <p>{x.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="c-steps-note">Ovo su kratke upute. Sve pojedinosti piše u službenom pravilniku iznad.</p>
+      </Section>
+      <Section>
         <Head title="Prijava posade" />
         <Facts
           cols={2}
@@ -29,7 +61,7 @@ export default function Pravilnik() {
           ]}
         />
       </Section>
-      <Cta img={PHOTO.start} title="Spreman za prijavu?" text="Pošalji upit i udruga će ti poslati sve potrebne obrasce." href="/kontakt" label="Kontakt" />
+      <Cta img={PHOTO.start} title="Vidimo se na startu?" text="Javite se i poslat ćemo vam obrasce, pravilnik i sve upute za prvu sezonu." href="/kontakt" label="Kontakt" />
     </Page>
   );
 }

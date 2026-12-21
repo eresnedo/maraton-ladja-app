@@ -280,7 +280,8 @@ export default function RouteStory() {
         const el = document.createElement("div");
         const side = i === 0 ? "" : i % 2 ? " l" : "";
         const major = ["Metković", "Opuzen", "Komin", "Ploče"].includes(s.name) ? " major" : "";
-        el.className = "x-rs-mk" + side + major;
+        el.className = "x-rs-mk" + side + major + (s.watch ? " watch" : "");
+        if (s.watch) el.title = "Mjesto za gledanje: " + s.watch;
         el.innerHTML = `<i></i><b></b><span><em>${s.label} km</em>${s.name}</span>`;
         stopEls.push(el);
         new maplibregl.Marker({ element: el }).setLngLat(pointAt(SD[i])).addTo(map!);
@@ -321,6 +322,7 @@ export default function RouteStory() {
                   </div>
                   <h3 className="x-rs-h">{s.name}</h3>
                   <p className="x-rs-p">{s.desc}</p>
+                  {s.watch && <p className="x-rs-watch"><b>Mjesto za gledanje</b>{s.watch}</p>}
                 </article>
               ))}
             </div>
@@ -335,6 +337,16 @@ export default function RouteStory() {
           <small>od 22,58</small>
         </div>
         <div className="x-rs-hint">Skrolaj niz Neretvu</div>
+        <button
+          type="button"
+          className="x-rs-skip"
+          onClick={() => {
+            const sec = secRef.current;
+            if (sec) window.scrollTo({ top: sec.offsetTop + sec.offsetHeight, behavior: "instant" as ScrollBehavior });
+          }}
+        >
+          Preskoči rutu <span aria-hidden="true">↓</span>
+        </button>
         <p className="x-rs-credit">© OpenStreetMap · CARTO</p>
       </div>
     </section>

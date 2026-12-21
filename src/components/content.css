@@ -100,3 +100,13 @@
 .c-split-img.is-contain { display: flex; align-items: center; justify-content: center; background: var(--paper); aspect-ratio: 1; }
 .c-split-img.is-contain img { width: 62%; height: auto; object-fit: contain; }
 @media (max-width: 899px) { .c-split-img.is-contain { aspect-ratio: 16 / 10; } .c-split-img.is-contain img { width: auto; height: 72%; } }
+
+/* upute u koracima */
+.c-steps { list-style: none; display: grid; gap: 1px; margin-top: 2.2rem; background: rgba(1,42,91,.12); border: 1px solid rgba(1,42,91,.12); }
+@media (min-width: 760px) { .c-steps { grid-template-columns: 1fr 1fr; } }
+.c-steps li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.5rem 1.4rem; background: #fff; }
+.c-steps b { font: 400 2.4rem/1 var(--disp); color: var(--red); }
+.c-steps h3 { font: 400 1.35rem/1.1 var(--disp); text-transform: uppercase; color: var(--navy); margin-bottom: .45rem; }
+.c-steps p { color: rgba(8,9,13,.7); line-height: 1.55; font-size: .97rem; }
+.c-steps-note { margin-top: 1.2rem; font-size: .88rem; color: rgba(8,9,13,.55); }
+@media (max-width: 639px) { .c-steps li { grid-template-columns: 2.2rem 1fr; gap: .7rem; padding: 1.1rem 1rem; } .c-steps b { font-size: 1.9rem; } .c-steps h3 { font-size: 1.15rem; } .c-steps p { font-size: .9rem; } }

@@ -2,11 +2,20 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { MENU } from "@/data/nav";
+import { MENU, type NavItem } from "@/data/nav";
+
+const EN_MENU: NavItem[] = [
+  { label: "The race", href: "/en#race" },
+  { label: "Where to watch", href: "/en#watch" },
+  { label: "Getting there", href: "/en#visit" },
+  { label: "Results", href: "/rezultati/poredak-po-godinama" },
+  { label: "Contact", href: "/en#contact" },
+];
 
 // Nasljeđuje ponašanje starog assets/site.js: proziran preko heroa dok se ne skrola,
 // bijela podloga nakon scrolla ili kad je otvoren mobilni izbornik.
-export default function Header({ transparent = false }: { transparent?: boolean }) {
+export default function Header({ transparent = false, lang = "hr" }: { transparent?: boolean; lang?: "hr" | "en" }) {
+  const menu = lang === "en" ? EN_MENU : MENU;
   const [solid, setSolid] = useState(!transparent);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -57,7 +66,7 @@ export default function Header({ transparent = false }: { transparent?: boolean 
         </Link>
 
         <nav className="hidden lg:flex items-center gap-9 text-[15px] font-600 tight">
-          {MENU.map((item) =>
+          {menu.map((item) =>
             item.children ? (
               <div className="relative group" key={item.label}>
                 <button className={"py-2 flex items-center gap-1.5 hover:text-red transition-colors " + textClass}>
@@ -85,9 +94,17 @@ export default function Header({ transparent = false }: { transparent?: boolean 
         </nav>
 
         <div className="flex items-center gap-5">
+          <Link
+            href={lang === "en" ? "/" : "/en"}
+            hrefLang={lang === "en" ? "hr" : "en"}
+            className={"text-[13px] font-700 tracking-[.08em] px-2.5 py-1.5 border transition-colors hover:text-red hover:border-red " + (solid ? "text-ink/70 border-ink/20" : "text-white/85 border-white/40")}
+            aria-label={lang === "en" ? "Hrvatski" : "English"}
+          >
+            {lang === "en" ? "HR" : "EN"}
+          </Link>
           <button
             className={"lg:hidden p-2 -mr-2 " + (solid ? "text-ink" : "text-white")}
-            aria-label={open ? "Zatvori izbornik" : "Otvori izbornik"}
+            aria-label={lang === "en" ? (open ? "Close menu" : "Open menu") : open ? "Zatvori izbornik" : "Otvori izbornik"}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
           >
@@ -101,7 +118,7 @@ export default function Header({ transparent = false }: { transparent?: boolean 
       {open && (
         <div className="lg:hidden bg-white border-t border-ink/10 shadow-xl max-h-[80vh] overflow-y-auto">
           <div className="px-6 py-4 flex flex-col divide-y divide-ink/10">
-            {MENU.map((item) =>
+            {menu.map((item) =>
               item.children ? (
                 <div className="py-3.5" key={item.label}>
                   <div className="font-600 text-ink mb-2">{item.label}</div>

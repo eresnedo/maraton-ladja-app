@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Countdown from "@/components/Countdown";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RouteStory from "@/components/RouteStory";
@@ -43,7 +44,10 @@ export default function HomeClient({ news }: { news: Article[] }) {
 
       {/* HERO */}
       <section className="h-hero">
-        <img className="h-hero-img" src="https://maraton-ladja.hr/images/Maraton_Laa-2.jpg" alt="Lađe na Neretvi tijekom Maratona" onError={hideBroken} />
+        <picture>
+          <source media="(max-width: 860px)" srcSet={PHOTO.crveni} />
+          <img className="h-hero-img" src={PHOTO.start} alt="Posade lađa na Neretvi tijekom Maratona lađa" onError={hideBroken} />
+        </picture>
         <div className="h-hero-shade" />
         <div className="x-wrap h-hero-inner">
           <p className="h-kicker">30. izdanje · kolovoz 2027.</p>
@@ -60,6 +64,32 @@ export default function HomeClient({ news }: { news: Article[] }) {
             </a>
           </div>
 
+          <Countdown title="Do starta 30. Maratona lađa" labels={["dana", "sati", "min", "sek"]} />
+        </div>
+      </section>
+
+      {/* NOVOSTI */}
+      <section className="h-sec">
+        <div className="x-wrap">
+          <div className="h-head">
+            <div>
+              <p className="h-label">Novosti</p>
+              <h2 className="h-h2">Najnovije</h2>
+            </div>
+            <Link href="/novosti" className="h-more">Sve novosti</Link>
+          </div>
+          <div className="h-cards">
+            {news.slice(0, 3).map((n) => (
+              <Link key={n.slug} href={`/novosti/${n.slug}`} className="h-card">
+                <div className="h-card-img">
+                  <img src={n.cover} alt="" loading="lazy" onError={hideBroken} />
+                </div>
+                <time>{fmtNews(n.date)}</time>
+                <h3>{n.title}</h3>
+                <p>{n.excerpt}</p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -116,31 +146,6 @@ export default function HomeClient({ news }: { news: Article[] }) {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      {/* NOVOSTI */}
-      <section className="h-sec">
-        <div className="x-wrap">
-          <div className="h-head">
-            <div>
-              <p className="h-label">Novosti</p>
-              <h2 className="h-h2">Najnovije</h2>
-            </div>
-            <Link href="/novosti" className="h-more">Sve novosti</Link>
-          </div>
-          <div className="h-cards">
-            {news.slice(0, 3).map((n) => (
-              <Link key={n.slug} href={`/novosti/${n.slug}`} className="h-card">
-                <div className="h-card-img">
-                  <img src={n.cover} alt="" loading="lazy" onError={hideBroken} />
-                </div>
-                <time>{fmtNews(n.date)}</time>
-                <h3>{n.title}</h3>
-                <p>{n.excerpt}</p>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 

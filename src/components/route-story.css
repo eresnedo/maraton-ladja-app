@@ -142,3 +142,14 @@
 
 /* malo više kontrasta i zasićenja na karti */
 .x-rs-map canvas { filter: contrast(1.06) saturate(1.15); }
+
+/* preskok rute */
+.x-rs-skip { position: absolute; z-index: 4; right: 2.5rem; bottom: 2rem; display: inline-flex; align-items: center; gap: .45rem; padding: .75rem 1.1rem; background: #fff; color: var(--navy); border: 1px solid rgba(1,42,91,.18); box-shadow: 0 6px 20px rgba(1,42,91,.15); font: 700 .78rem/1 var(--ui); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.x-rs-skip:hover { color: var(--red); border-color: var(--red); }
+@media (max-width: 860px) { .x-rs-skip { top: 76px; bottom: auto; right: 1.25rem; padding: .6rem .8rem; font-size: .68rem; background: rgba(255,255,255,.94); } }
+
+/* mjesta za gledanje */
+.x-rs-watch { display: flex; flex-direction: column; gap: .3rem; margin-top: .9rem; padding: .65rem .8rem; max-width: 30rem; background: rgba(227,3,15,.07); font-size: .92rem; color: var(--navy); }
+.x-rs-watch b { font: 700 .66rem/1 var(--ui); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.x-rs-mk.watch::after { content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 2px dashed var(--red); opacity: .7; pointer-events: none; }
+@media (max-width: 860px) { .x-rs-watch { margin-top: .5rem; padding: .45rem .6rem; font-size: .8rem; } }

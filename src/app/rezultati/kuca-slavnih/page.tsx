@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EDITIONS, fmtTime, medalTable, records } from "@/lib/results";
 import { PHOTO } from "@/data/photos";
+import lad from "@/data/ladarice.json";
+
+const mmss = (t: number) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 
 export const metadata: Metadata = { title: "Kuća slavnih | Maraton lađa" };
 
@@ -19,6 +22,7 @@ export default function KucaSlavnihPage() {
         <figcaption>Pobjednici 28. Maratona lađa, 2025.</figcaption>
       </figure>
 
+      <h3 className="r-h3">Maraton lađa</h3>
       <dl className="r-records">
         {rec.fastest && (
           <div>
@@ -41,6 +45,30 @@ export default function KucaSlavnihPage() {
           <dt>Najviše posada</dt>
           <dd>{rec.biggest.crews}</dd>
           <p>{rec.biggest.n}. Maraton, {rec.biggest.year}.</p>
+        </div>
+      </dl>
+
+      <h3 className="r-h3">Maraton lađarica</h3>
+      <dl className="r-records r-records-w">
+        <div>
+          <dt>Rekord staze</dt>
+          <dd>{lad.record.time}</dd>
+          <p>{lad.record.crew}, {lad.record.year}.</p>
+        </div>
+        <div>
+          <dt>Pobjednice {lad.date.slice(0, 4)}.</dt>
+          <dd>{mmss(lad.results[0].t)}</dd>
+          <p>{lad.results[0].n}</p>
+        </div>
+        <div>
+          <dt>Izdanja</dt>
+          <dd>{lad.edition}</dd>
+          <p>Ženski maraton, {lad.route.replace(/\s*[–-]\s*/, " · ")}</p>
+        </div>
+        <div>
+          <dt>Posada {lad.date.slice(0, 4)}.</dt>
+          <dd>{lad.results.length}</dd>
+          <p><Link href="/rezultati/maraton-ladarica">Cijeli poredak →</Link></p>
         </div>
       </dl>
 
