@@ -35,7 +35,7 @@ const toArticle = (r: NewsRow): Article => ({
   body: textToBlocks(r.body || ""),
 });
 
-export async function getNews(limit = 50): Promise<Article[]> {
+export async function getNews(limit = 1000): Promise<Article[]> {
   if (!supabase) return ARTICLES.slice(0, limit);
   const { data, error } = await supabase
     .from("news")

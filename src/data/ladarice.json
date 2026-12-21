@@ -1,7 +1,7 @@
 {
  "edition": 13,
  "date": "2026-08-06",
- "route": "Metković – Opuzen",
+ "route": "Metković · Opuzen",
  "record": {
   "time": "50:33",
   "crew": "Donjanke Donje",
@@ -15,7 +15,7 @@
   },
   {
    "p": 2,
-   "n": "MUP RH – Lađarice u plavom",
+   "n": "MUP RH, Lađarice u plavom",
    "t": 3596
   },
   {
@@ -60,12 +60,12 @@
   },
   {
    "p": 11,
-   "n": "HPB – Sport",
+   "n": "HPB Sport",
    "t": 3930
   },
   {
    "p": 12,
-   "n": "Udruga lađara Jerkovac – Jerkovačke lađarice",
+   "n": "Udruga lađara Jerkovac, Jerkovačke lađarice",
    "t": 3995
   },
   {

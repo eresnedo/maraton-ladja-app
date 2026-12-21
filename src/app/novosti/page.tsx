@@ -4,6 +4,7 @@ import { HERO } from "@/data/photos";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getNews } from "@/lib/content";
+import NewsArchive from "./NewsArchive";
 
 export const revalidate = 60;
 
@@ -30,7 +31,7 @@ export default async function NovostiPage() {
             <Link href="/">Naslovnica</Link> / Novosti
           </p>
           <h1 className="x-display">Novosti</h1>
-          <p>Sve aktivnosti Udruge lađara Neretve i Maratona lađa — od pripremnih utrka do dana finala.</p>
+          <p>Sve aktivnosti Udruge lađara Neretve i Maratona lađa, od pripremnih utrka do dana finala.</p>
         </div>
       </section>
 
@@ -59,24 +60,7 @@ export default async function NovostiPage() {
 
       <section className="py-20" style={{ background: "var(--paper)" }}>
         <div className="x-wrap">
-          <h2 className="x-display mb-12" style={{ fontSize: "clamp(1.6rem,3.4vw,2.4rem)" }}>
-            Starije vijesti
-          </h2>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {rest.map((n) => (
-              <Link key={n.slug} href={`/novosti/${n.slug}`} className="block group">
-                <div
-                  className="aspect-4/3.2 overflow-hidden"
-                  style={{ background: "var(--paper)" }}
-                >
-                  <img src={n.cover} alt="" className="w-full h-full object-cover" />
-                </div>
-                <time className="block mt-5 text-red font-700 text-sm">{fmtDate(n.date)}</time>
-                <h3 className="mt-2 font-800 text-xl uppercase tracking-tight leading-tight group-hover:text-red transition-colors">{n.title}</h3>
-                <p className="mt-2 text-ink/60 text-sm leading-snug">{n.excerpt}</p>
-              </Link>
-            ))}
-          </div>
+          <NewsArchive items={rest.map(({ slug, title, date, cover, excerpt }) => ({ slug, title, date, cover, excerpt }))} />
         </div>
       </section>
 

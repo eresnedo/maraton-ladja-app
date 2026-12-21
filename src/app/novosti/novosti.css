@@ -1,0 +1,8 @@
+.n-years { display: flex; flex-wrap: wrap; gap: .4rem; }
+.n-years button { appearance: none; border: 1px solid rgba(1,42,91,.2); background: #fff; color: var(--navy); height: 2.4rem; padding: 0 .9rem; font: 700 .78rem/1 var(--ui); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.n-years button:hover { border-color: var(--navy); }
+.n-years button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.n-more { appearance: none; border: 0; background: var(--red); color: #fff; height: 3.2rem; padding: 0 2rem; font: 700 .85rem/1 var(--ui); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.n-more:hover { background: var(--navy); }
+.n-ex { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 639px) { .n-years { gap: .3rem; } .n-years button { height: 2.2rem; padding: 0 .65rem; font-size: .72rem; } }

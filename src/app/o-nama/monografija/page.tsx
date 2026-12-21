@@ -1,23 +1,28 @@
 import type { Metadata } from "next";
-import { Page, Head, Prose, Cta, Split } from "@/components/Content";
+import { Page, Section, Head, Prose, Cta } from "@/components/Content";
+import Flipbook from "@/components/Flipbook";
 import { PHOTO } from "@/data/photos";
 
-export const metadata: Metadata = { title: "Monografija | O nama", description: "25 godina Maratona lađa, online monografija." };
+export const metadata: Metadata = {
+  title: "Monografija 25 godina Maratona lađa | O nama",
+  description: "Prelistaj monografiju „25 godina Maratona lađa”: 244 stranice fotografija, priča i rezultata od 1998.",
+};
+
+const PDF = "/dokumenti/monografija-25-godina-maratona-lada.pdf";
 
 export default function Monografija() {
   return (
-    <Page title="Monografija" lead="25 godina Maratona lađa, online izdanje." crumbs={[{ label: "O nama" }, { label: "Monografija" }]} hero="monografija">
-      <Split src={PHOTO.medalja}>
-        <Head label="Online izdanje" title="25 godina Maratona lađa" />
+    <Page title="Monografija" lead="25 godina Maratona lađa. Prelistaj je ovdje." crumbs={[{ label: "O nama" }, { label: "Monografija" }]} hero="monografija">
+      <Section>
+        <Head label="244 stranice" title="25 godina Maratona lađa" />
         <Prose>
           <p>
-            Povodom jubileja udruga je objavila online monografiju „25 godina Maratona lađa”, koja dokumentira put ovog događaja od prve utrke 1998. do danas.
+            Povodom jubileja Udruga lađara Neretve izdala je monografiju koja prati Maraton od prve utrke 1998. godine: posade, ljude, rijeku i trenutke koje pamti cijela dolina.
+            Posvećena je svim lađaricama i lađarima. Listaj strelicama ili prstom, a cijelu knjigu možeš preuzeti kao PDF.
           </p>
         </Prose>
-        <a className="c-file" href="https://maraton-ladja.hr/monografija-25-godina-maratona-ladja" target="_blank" rel="noopener">
-          Otvori monografiju <small>maraton-ladja.hr</small>
-        </a>
-      </Split>
+      </Section>
+      <Flipbook pages={244} pdf={PDF} />
       <Cta img={PHOTO.m10} title="Zanima te povijest?" text="Pročitaj priču o nastanku Maratona i povijest lađarstva." href="/o-nama/kako-je-pocelo" label="Kako je počelo" />
     </Page>
   );

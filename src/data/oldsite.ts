@@ -2,6 +2,7 @@
 export const OLD_FILES = "https://maraton-ladja.hr/images";
 
 export const DOCS = [
+  { group: "Udruga", title: "Monografija 25 godina Maratona lađa", year: "2023.", href: "/dokumenti/monografija-25-godina-maratona-lada.pdf" },
   { group: "Udruga", title: "Statut Udruge lađara Neretve", year: "2021.", href: `${OLD_FILES}/dokumenti/statut_udruge.pdf` },
   { group: "Udruga", title: "Poslovnik o radu Skupštine", year: "2019.", href: `${OLD_FILES}/dokumenti/poslovnik-o-radu-skupstine_2019.pdf` },
   { group: "Udruga", title: "Izvješće neovisnog revizora", year: "2025.", href: `${OLD_FILES}/Izvjesce_neovisnog_revizora_2025.pdf` },

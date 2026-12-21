@@ -11,3 +11,15 @@
 .a-list time { display: block; font-size: .8rem; color: rgba(8,9,13,.5); margin-bottom: .5rem; }
 .a-list b { font: 700 1.2rem/1.15 var(--disp); text-transform: uppercase; color: var(--navy); }
 .a-list a:hover b { color: var(--red); }
+
+.a-lines { list-style: none; padding: 0 !important; margin: 1.2rem 0; border-top: 1px solid rgba(1,42,91,.12); }
+.a-lines li { padding: .55rem 0; border-bottom: 1px solid rgba(1,42,91,.12); margin: 0 !important; font-variant-numeric: tabular-nums; }
+.a-lines li::before { display: none; }
+.a-gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 1.8rem 0; }
+@media (max-width: 639px) { .a-gal { grid-template-columns: repeat(2, 1fr); } }
+.a-gal a { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper); }
+.a-gal img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.a-gal a:hover img { transform: scale(1.04); }
+.a-video { position: relative; aspect-ratio: 16 / 9; margin: 1.8rem 0; background: #000; }
+.a-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.c-prose .a-gal a, .a-gal a { border: 0 !important; text-decoration: none; box-shadow: none; }

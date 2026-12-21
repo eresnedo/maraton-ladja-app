@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EDITIONS, fmtTime, medalTable, records } from "@/lib/results";
 import { PHOTO } from "@/data/photos";
 import lad from "@/data/ladarice.json";
+import { LAD_WINNERS, ladChamps, fmtLad } from "@/data/ladarice-arhiva";
 
 const mmss = (t: number) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 
@@ -61,9 +62,9 @@ export default function KucaSlavnihPage() {
           <p>{lad.results[0].n}</p>
         </div>
         <div>
-          <dt>Izdanja</dt>
-          <dd>{lad.edition}</dd>
-          <p>Ženski maraton, {lad.route.replace(/\s*[–-]\s*/, " · ")}</p>
+          <dt>Najviše pobjeda</dt>
+          <dd>{ladChamps()[0].years.length}</dd>
+          <p>{ladChamps()[0].name}</p>
         </div>
         <div>
           <dt>Posada {lad.date.slice(0, 4)}.</dt>
@@ -100,6 +101,30 @@ export default function KucaSlavnihPage() {
             <b>{c.gold}×</b>
             <span>{c.name}</span>
             <small>{c.goldYears.sort((a, b) => a - b).join(" · ")}</small>
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="r-h3 r-h3-gap">Pobjednice Maratona lađarica</h3>
+      <ol className="r-winners">
+        {LAD_WINNERS.map((w) => (
+          <li key={w.n}>
+            <Link href={w.n === lad.edition ? "/rezultati/maraton-ladarica" : `/rezultati/maraton-ladarica#izdanje-${w.n}`}>
+              <span>{w.year}.</span>
+              <b>{w.name}</b>
+              <i>{fmtLad(w.t)}</i>
+            </Link>
+          </li>
+        ))}
+      </ol>
+
+      <h3 className="r-h3">Pobjedničke posade lađarica</h3>
+      <ul className="r-champs">
+        {ladChamps().map((c) => (
+          <li key={c.name}>
+            <b>{c.years.length}×</b>
+            <span>{c.name}</span>
+            <small>{[...c.years].sort((a, b) => a - b).join(" · ")}</small>
           </li>
         ))}
       </ul>

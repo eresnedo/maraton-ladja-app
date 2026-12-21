@@ -132,3 +132,26 @@ html[data-nav="hidden"] .r-tabs { top: 0; }
 .r-pdfs b { color: var(--navy); }
 .r-pdfs a:hover b { color: var(--red); }
 .r-pdfs span { font: 600 .72rem/1 var(--ui); letter-spacing: .08em; text-transform: uppercase; color: rgba(8,9,13,.5); }
+
+.r-lad-arch { border-top: 1px solid rgba(1,42,91,.15); margin-bottom: 1.5rem; }
+.r-lad-arch details { border-bottom: 1px solid rgba(1,42,91,.15); }
+.r-lad-arch summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 4.2rem 1fr auto; gap: .2rem 1rem; align-items: baseline; padding: 1.1rem .2rem; }
+.r-lad-arch summary::-webkit-details-marker { display: none; }
+.r-lad-arch summary span { font: 400 1.35rem/1 var(--disp); color: var(--red); grid-row: span 2; }
+.r-lad-arch summary b { font: 400 1.25rem/1.1 var(--disp); text-transform: uppercase; color: var(--navy); }
+.r-lad-arch summary i { font-style: normal; font-size: .88rem; color: rgba(8,9,13,.62); grid-column: 2; }
+.r-lad-arch summary em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--navy); grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+.r-lad-arch summary::after { content: "+"; grid-column: 4; grid-row: 1 / span 2; align-self: center; font: 400 1.6rem/1 var(--ui); color: var(--navy); transition: transform .2s; }
+.r-lad-arch details[open] summary::after { transform: rotate(45deg); }
+.r-lad-arch summary { grid-template-columns: 4.2rem 1fr auto 1.2rem; }
+.r-lad-arch summary:hover b { color: var(--red); }
+.r-lad-arch details > :not(summary) { margin-left: .2rem; margin-right: .2rem; }
+.r-lad-arch details[open] { padding-bottom: 1.6rem; }
+.r-lad-meta { font: 600 .72rem/1.4 var(--ui); letter-spacing: .08em; text-transform: uppercase; color: rgba(8,9,13,.55); margin-bottom: .8rem; }
+.r-lad-note { color: rgba(8,9,13,.55); font-size: .8rem; }
+@media (max-width: 639px) {
+  .r-lad-arch summary { grid-template-columns: 3.4rem 1fr auto 1rem; gap: .15rem .6rem; }
+  .r-lad-arch summary span { font-size: 1.1rem; }
+  .r-lad-arch summary b { font-size: 1.05rem; }
+  .r-lad-arch summary i { font-size: .8rem; }
+}

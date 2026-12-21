@@ -5,10 +5,15 @@ export type Block =
   | { t: "h"; text: string }
   | { t: "ol"; items: string[] }
   | { t: "ul"; items: string[] }
-  | { t: "file"; text: string; href: string };
+  | { t: "file"; text: string; href: string }
+  | { t: "lines"; items: string[] }
+  | { t: "gallery"; images: string[] }
+  | { t: "video"; id: string };
 export type Article = { slug: string; title: string; date: string; cover: string; excerpt: string; body: Block[] };
 
-export const ARTICLES: Article[] = [
+import ARHIVA from "./articles-arhiva.json";
+
+const CURATED: Article[] = [
  {
   "slug": "lada-na-neretvi-ne-plastika-maraton-bez-plastike",
   "title": "Lađa na Neretvi, ne plastika – Maraton bez plastike",
@@ -347,5 +352,8 @@ export const ARTICLES: Article[] = [
   ]
  }
 ];
+
+// novije, ručno uređene vijesti + arhiva sa starog weba (2021. do 2026.), od najnovije
+export const ARTICLES: Article[] = [...CURATED, ...(ARHIVA as Article[])].sort((a, b) => b.date.localeCompare(a.date));
 
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
