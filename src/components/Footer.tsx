@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="bg-white text-ink border-t border-ink/10">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 pt-20 pb-10">
         <div className="x-display" style={{ fontSize: "clamp(3rem,10vw,8rem)" }}>
-          Vidimo se na rijeci.
+          Vidimo se na Neretvi.
         </div>
         <div className="mt-16 grid gap-10 md:grid-cols-3 border-t border-ink/12 pt-10">
           <div>

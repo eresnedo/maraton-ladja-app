@@ -9,7 +9,7 @@ export default function MaratonLadarica() {
   return (
     <Page title="Maraton lađarica" lead="Utrka ženskih lađarskih posada na dionici Metković – Opuzen." crumbs={[{ label: "Utrke" }, { label: "Maraton lađarica" }]} hero="maraton-ladarica">
       <Section>
-        <Head label="Ženska snaga na rijeci" title="Metković – Opuzen" />
+        <Head label="Ženska snaga na rijeci" title="Metković · Opuzen" />
         <Facts
           items={[
             { label: "Ruta", value: "Metković – Opuzen", text: "Kraća, jednako zahtjevna dionica glavne rute." },
