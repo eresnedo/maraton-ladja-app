@@ -3,12 +3,12 @@ import { Page, Section, Head, Cta } from "@/components/Content";
 import { DOCS, LADARICE_PDF, resultsPdf } from "@/data/oldsite";
 import { PHOTO } from "@/data/photos";
 
-export const metadata: Metadata = { title: "Dokumenti | O nama", description: "Statut, pravilnici, sudačka pravila, revizorska izvješća i službeni rezultati Udruge lađara Neretve." };
+export const metadata: Metadata = { title: "Dokumenti | O nama", description: "Statut, pravilnici, sudačka pravila, monografija i službeni rezultati Udruge lađara Neretve." };
 
 export default function Dokumenti() {
   const groups = ["Udruga", "Natjecanja"];
   return (
-    <Page title="Dokumenti" lead="Statut, pravilnici, izvješća i službeni rezultati." crumbs={[{ label: "O nama" }, { label: "Dokumenti" }]} hero="dokumenti">
+    <Page title="Dokumenti" lead="Statut, pravilnici, monografija i službeni rezultati." crumbs={[{ label: "O nama" }, { label: "Dokumenti" }]} hero="dokumenti">
       {groups.map((g, i) => (
         <Section key={g} alt={i % 2 === 1}>
           <Head title={g === "Udruga" ? "Udruga lađara Neretve" : "Pravilnici natjecanja"} />

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const PEOPLE = [
-  { role: "Predsjednik", name: "Luka Oršulić", phone: "+385913456300", display: "+385 91 345 6300" },
+  { role: "Predsjednik", name: "Luka Oršulić", phone: "", display: "" },
   { role: "Tajnik · prijave", name: "Luka Liković", phone: "+385913077756", display: "+385 91 307 7756" },
   { role: "Poslovna tajnica", name: "Ivana Krstičević", phone: "+385976533230", display: "+385 97 653 3230" },
 ];
@@ -55,7 +55,7 @@ export default function KontaktPage() {
               <li key={p.name}>
                 <span className="k-label">{p.role}</span>
                 <b>{p.name}</b>
-                <a href={`tel:${p.phone}`}>{p.display}</a>
+                {p.phone && <a href={`tel:${p.phone}`}>{p.display}</a>}
               </li>
             ))}
           </ul>

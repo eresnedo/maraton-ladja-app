@@ -5,8 +5,6 @@ export const DOCS = [
   { group: "Udruga", title: "Monografija 25 godina Maratona lađa", year: "2023.", href: "/dokumenti/monografija-25-godina-maratona-lada.pdf" },
   { group: "Udruga", title: "Statut Udruge lađara Neretve", year: "2021.", href: `${OLD_FILES}/dokumenti/statut_udruge.pdf` },
   { group: "Udruga", title: "Poslovnik o radu Skupštine", year: "2019.", href: `${OLD_FILES}/dokumenti/poslovnik-o-radu-skupstine_2019.pdf` },
-  { group: "Udruga", title: "Izvješće neovisnog revizora", year: "2025.", href: `${OLD_FILES}/Izvjesce_neovisnog_revizora_2025.pdf` },
-  { group: "Udruga", title: "Izvješće neovisnog revizora", year: "2024.", href: `${OLD_FILES}/Izvjesce_neovisnog_revizora_2024.pdf` },
   { group: "Natjecanja", title: "Pravilnik Maratona lađa", year: "2026.", href: "/dokumenti/pravilnik-29-maratona-ladja-2026.pdf" },
   { group: "Natjecanja", title: "Pravilnik Maratona lađarica", year: "2026.", href: `${OLD_FILES}/ML-2026_PRAVILNIK_2.pdf` },
   { group: "Natjecanja", title: "Sudačka pravila Maratona lađarica", year: "2022.", href: `${OLD_FILES}/ladjarice/SudackaPravilaML2022.pdf` },
@@ -26,3 +24,10 @@ export const LADARICE_PDF: { n: number; year: number; href: string }[] = [
   [6, "Rezultati-6.-Maratona-ladarica-2019-1.pdf"], [5, "Rezultati-5.Maratona-ladarica-2018.pdf"], [4, "Rezultati-4.Maratona-ladarica-2017.pdf"],
   [3, "Rezultati-3.Maratona-ladarica-2016.pdf"], [2, "Rezultati-2.Maratona-ladarica-2015-1.pdf"], [1, "Rezultati-1.Maratona-ladarica-2014-1.pdf"],
 ].map(([n, f]) => ({ n: n as number, year: 2013 + (n as number), href: `${OLD_FILES}/ladjarice/${f}` }));
+
+// Revizorska izvješća: uprava ih ne želi na popisima. Ostaju dostupna samo izravnim linkom (nigdje se ne prikazuju).
+// Pri seobi sa starog weba prebaciti i ove datoteke.
+export const HIDDEN_DOCS = [
+  `${OLD_FILES}/Izvjesce_neovisnog_revizora_2025.pdf`,
+  `${OLD_FILES}/Izvjesce_neovisnog_revizora_2024.pdf`,
+];

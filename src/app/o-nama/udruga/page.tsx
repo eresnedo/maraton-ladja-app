@@ -57,7 +57,6 @@ export default function Udruga() {
         <h3 className="c-subhead">Kontakt</h3>
         <Facts
           items={[
-            { label: "Predsjednik", value: "Luka Oršulić", text: <a href="tel:+385913456300">+385 91 345 6300</a> },
             { label: "Tajnik", value: "Luka Liković", text: <a href="tel:+385913077756">+385 91 307 7756</a> },
             { label: "Poslovna tajnica", value: "Ivana Krstičević", text: <a href="tel:+385976533230">+385 97 653 3230</a> },
           ]}
@@ -96,7 +95,7 @@ export default function Udruga() {
           ]}
         />
       </Section>
-      <Cta img={PHOTO.publika} title="Statut, pravilnici i izvješća" text="Svi službeni dokumenti Udruge na jednom mjestu." href="/o-nama/dokumenti" label="Dokumenti" />
+      <Cta img={PHOTO.publika} title="Statut i pravilnici" text="Svi službeni dokumenti Udruge na jednom mjestu." href="/o-nama/dokumenti" label="Dokumenti" />
     </Page>
   );
 }
